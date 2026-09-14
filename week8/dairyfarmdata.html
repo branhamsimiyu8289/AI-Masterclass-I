@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dairy Farm Data</title>
+  <style>
+    :root {
+      --pink: #f8c8d8;
+      --light-pink: #fff1f5;
+      --white: #ffffff;
+      --text: #5b3a46;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--light-pink);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    main {
+      width: min(680px, 100%);
+      padding: 48px 32px;
+      text-align: center;
+      background: var(--white);
+      border: 2px solid var(--pink);
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(91, 58, 70, 0.12);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      color: #b85c7b;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+    }
+
+    p {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    pre {
+      margin: 28px 0 0;
+      padding: 20px;
+      min-height: 180px;
+      overflow-x: auto;
+      text-align: left;
+      white-space: pre-wrap;
+      background: var(--light-pink);
+      border: 1px solid var(--pink);
+      border-radius: 8px;
+      color: var(--text);
+      font: 15px/1.6 Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Dairy Farm Data</h1>
+    <p>Milk records</p>
+    <pre id="results">Loading records...</pre>
+  </main>
+
+  <script>
+    const results = document.getElementById("results");
+    const originalLog = console.log;
+
+    console.log = (...messages) => {
+      originalLog(...messages);
+      results.textContent += `${messages.map(message =>
+        typeof message === "object" ? JSON.stringify(message) : message
+      ).join(" ")}\n`;
+    };
+  </script>
+
+  <script type="module">
+// Simulates: fetch("https://api.mwangifarm.co.ke/milk-records")
+const randomBetween = (minimum, maximum) =>
+  Math.floor(Math.random() * (maximum - minimum + 1)) + minimum;
+
+const fakeFetch = () => {
+  const cows = ["Daisy", "Bella", "Kamau1", "Njeri", "Malaika"];
+  const records = Array.from({ length: 5 }, (_, index) => ({
+    cow: cows[randomBetween(0, cows.length - 1)],
+    week: index < 3 ? 1 : 2,
+    litres: Number((Math.random() * 45 + 80).toFixed(1)),
+    feed_kg: randomBetween(40, 65)
+  }));
+
+  return Promise.resolve({
+    ok: true,
+    json: () => Promise.resolve(records)
+  });
+};
+
+const loadMilkRecords = async () => {
+  try {
+    const response = await fakeFetch();
+    if (!response.ok) throw new Error("Server error");
+
+    const records = await response.json();
+    const totalLitres = records.reduce((sum, r) => sum + r.litres, 0);
+    const avgPerCow   = totalLitres / records.length;
+
+    console.log(`Records fetched: ${records.length}`);
+    console.log(`Total litres: ${totalLitres.toFixed(1)}`);
+    console.log(`Average per record: ${avgPerCow.toFixed(1)} L`);
+    console.log("\nWeek 2 records:");
+    records
+      .filter(r => r.week === 2)
+      .forEach(r => console.log(`  ${r.cow}: ${r.litres} L | feed ${r.feed_kg} kg`));
+  } catch (err) {
+    console.log("Fetch failed:", err.message);
+  }
+};
+
+await loadMilkRecords();
+
+  </script>
+</body>
+</html>

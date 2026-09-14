@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 37 JavaScript DOM Exercise</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #101827;
+      color: #e8edf5;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      width: min(90vw, 640px);
+      padding: 24px;
+      border: 1px solid #27364d;
+      border-radius: 8px;
+      background: #172235;
+    }
+
+    h1 {
+      margin-top: 0;
+      color: #f5a623;
+    }
+
+    #d1target,
+    .d1item {
+      margin: 8px 0;
+      padding: 8px;
+      background: #22314a;
+    }
+
+    #d2panel {
+      margin-top: 20px;
+      min-height: 24px;
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Day 37 DOM Exercise</h1>
+  <p id="d1target">Original target text</p>
+  <div class="d1item">Morning walk</div>
+  <div class="d1item">Focused work</div>
+  <div class="d1item">Evening review</div>
+  <section id="d2panel" aria-live="polite"></section>
+</main>
+<script>
+// This page has a hidden element with id "d1target"
+// Let's select it, read it, then change it
+
+const el = document.querySelector('#d1target');
+
+console.log("Tag name:", el.tagName);
+console.log("Text content:", el.textContent);
+console.log("Class list:", [...el.classList].join(', '));
+
+// Change its content
+el.textContent = "Updated by JavaScript";
+console.log("New content:", el.textContent);
+
+// Select all elements with class "d1item"
+const items = document.querySelectorAll('.d1item');
+console.log("\nNumber of .d1item elements:", items.length);
+
+// Loop and read each one
+items.forEach((item, index) => {
+  console.log(`Item ${index}: ${item.textContent}`);
+});
+
+
+// Get the live display panel for this exercise
+const panel = document.querySelector('#d2panel');
+
+// Change text content
+panel.textContent = "SMP Daily Report";
+console.log("Set text:", panel.textContent);
+
+// Change style properties
+panel.style.color = "#4ecca3";
+panel.style.fontWeight = "bold";
+panel.style.padding = "8px";
+panel.style.background = "#0a1628";
+panel.style.borderRadius = "4px";
+console.log("Styles applied");
+
+// innerHTML adds HTML structure
+panel.innerHTML = `
+  <strong style="color:#f5a623;">Day 37</strong>
+  | Steps: <span style="color:#4ecca3;">11,240</span>
+  | Sleep: <span style="color:#a5d6ff;">7.5h</span>
+  | Rating: <span style="color:#e94560;">Excellent</span>
+`;
+console.log("HTML injected into panel");
+
+// Create a brand new element and append it
+const newItem = document.createElement('p');
+newItem.textContent = "Created by JavaScript at runtime";
+newItem.style.color = "#8b949e";
+newItem.style.fontSize = "0.85rem";
+newItem.style.marginTop = "4px";
+panel.appendChild(newItem);
+console.log("New element appended");
+</script>
+</body>
+</html>
+
+
