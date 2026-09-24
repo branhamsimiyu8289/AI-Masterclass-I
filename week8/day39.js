@@ -1,4 +1,7 @@
-const API_BASE = "http://localhost:8000";
+const API_HOST = typeof window !== "undefined" && window.location.hostname
+  ? window.location.hostname
+  : "127.0.0.1";
+const API_BASE = `http://${API_HOST}:8000`;
 
 const loadCheckIns = async () => {
   const response = await fetch(`${API_BASE}/api/checkins`);

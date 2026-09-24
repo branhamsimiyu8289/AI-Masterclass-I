@@ -104,8 +104,4 @@ def main() -> None:
 
         print("\nWorkflow complete.")
 
-
-if __name__ == "__main__":
-    main()
-
-#setting up GitHub authentication
+if __name__ == "__main__":    main()

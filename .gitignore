@@ -1,4 +1,21 @@
-.vscode/
-smp-tracker/
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Python caches and local environments
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Local editor settings
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+
+# Generated/local data
+*.log
+.DS_Store
+Thumbs.db
