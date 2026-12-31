@@ -165,6 +165,58 @@ Full personal health & fitness report combining BMI, weekly step summaries, calo
 
 ---
 
+## Project Structure
+
+```text
+AI-Masterclass-I/
+├── .env.example
+├── .gitignore
+├── .gitmodules
+├── README.md
+├── week 01/                       # Python fundamentals (flat)
+│   ├── day1.py … day7.py
+│   └── README.md
+├── week 02/                       # Dicts, comprehensions, functions & modules (flat)
+│   ├── day8.py … day14.py, day12b.py, assignment2.py.py
+│   └── README.md
+├── week 03/                       # Integrated project & review (flat)
+│   ├── day15Project.py, assignment3.py
+│   └── README.md
+├── week 04/                       # File I/O, errors, JSON & CSV
+│   ├── day 16/ … day 19/
+│   ├── crop_harvest/, week4assignments/, week4gate/, week4project/
+│   └── (each folder has its code + README.md)
+├── week 05/                       # APIs, auth & data pipelines
+│   ├── day 21/ … day 24/
+│   ├── myfacebook/, week5exercise/, week5gate/, week5project/
+│   ├── data-dashboard-/           # Submodule
+│   └── .env, .gitignore
+├── week 06/                       # pandas & NumPy
+│   ├── day 26/ … day 29/
+│   ├── week6assignment/, week6gates/, week6project/
+│   └── data-analysis/             # Submodule
+├── week 07/                       # Machine learning & AI coaching
+│   ├── day 31/ … day 34/
+│   ├── openAI/, openAI_test/, week7assignment/, week7gate/
+│   ├── week7project/, week7project2/ (includes smp_log.csv & smp_coach_model.pkl)
+│   └── step_goal_model.joblib
+├── week 08/                       # JavaScript, DOM & full-stack web
+│   ├── day 36/ … day 39/
+│   ├── AmerixHealthApp/, dairy/, dairyfarmdata/
+│   ├── juakaliorder/, juakaliorderform/, juakaliWorkshop/
+│   ├── main/, mpesastkpush/, smpactivitylog/
+│   ├── amerix-health-app/         # Submodule
+│   └── smp-tracker/               # Submodule
+├── week 09/                       # Git & GitHub automation
+│   ├── day 41/ … day 44/
+│   └── week9gate/
+└── week 10/                       # Portfolio & freelance tooling
+    ├── day 46/, day 50/
+    └── outreachfeedback/, pricing/, serviceoffer/, week10assignments/
+```
+
+---
+
 ## Quick Start
 
 ### 1. Clone (with submodules)
