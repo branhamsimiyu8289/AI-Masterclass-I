@@ -1,0 +1,12 @@
+[submodule "data-dashboard-"]
+	path = week 5/data-dashboard-
+	url = https://github.com/branhamsimiyu8289/data-dashboard-.git
+[submodule "data-analysis"]
+	path = week 6/data-analysis
+	url = https://github.com/branhamsimiyu8289/data-analysis.git
+[submodule "amerix-health-app"]
+	path = week 8/amerix-health-app
+	url = https://github.com/branhamsimiyu8289/amerix-health-app.git
+[submodule "smp-tracker"]
+	path = week 8/smp-tracker
+	url = https://github.com/branhamsimiyu8289/smp-tracker.git
